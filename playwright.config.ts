@@ -5,10 +5,12 @@ export default defineConfig({
   timeout: 30000,
   reporter: 'html',
   use: {
-    baseURL: 'https://playwright.dev',
+    baseURL: 'https://the-internet.herokuapp.com',
     headless: true,
     screenshot: 'only-on-failure',
     trace: 'on-first-retry',
+    video: 'retain-on-failure',
+    
   },
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
