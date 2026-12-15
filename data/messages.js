@@ -7,5 +7,6 @@ const MESSAGES = {
   logoutSuccess: "You logged out of a secure area!",
   invalidUsername: "Your username is invalid!",
   invalidPassword: "Your password is invalid!",
+  logoutSuccess: "You logged out of the secure area!",
 };
 module.exports = { MESSAGES };
