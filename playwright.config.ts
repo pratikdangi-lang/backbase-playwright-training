@@ -19,6 +19,8 @@ export default defineConfig({
     actionTimeout: 10 * 1000,
     // Max time for page.goto() and other navigations
     navigationTimeout: 15 * 1000,
+    // ...existing settings
+    testIdAttribute: 'data-test', // lets getByTestId('email') find data-test="email"
     
   },
   projects: [

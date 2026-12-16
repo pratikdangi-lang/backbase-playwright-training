@@ -23,6 +23,12 @@ const TEST_USERS = {
     username: "tomsmith",
     password: "wrongpassword",
   },
+  stestUser: {
+    firstName: "Jack",
+    lastName: "Howe",
+    email: "customer2@practicesoftwaretesting.com",
+    password: "welcome01",
+  },
 };
 
 module.exports = { TEST_USERS };
