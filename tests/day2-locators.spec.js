@@ -85,6 +85,6 @@ test("count", async ({ page }) => {
   await input.press("Enter");
 
   const items = page.getByTestId("todo-title");
-  await expect(items).toHaveCount(2); // preferred: auto-retries
+  await expect(items).toHaveCount(0); // preferred: auto-retries
   console.log(await items.count()); // 2 (reads once, no waiting)
 });

@@ -11,7 +11,7 @@ test.describe("Home page", () => {
   });
 
   test("has the correct title", async ({ page }) => {
-    await expect(page).toHaveTitle(/Playwright/);
+    await expect(page).toHaveTitle("The Internet");
   });
 
   test("Get started navigates to the docs", async ({ page }) => {
