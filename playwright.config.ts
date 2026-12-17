@@ -1,5 +1,22 @@
 import { defineConfig, devices } from '@playwright/test';
+//import 'dotenv/config';
+//  import dotenv from 'dotenv';
+//  import path from 'path';
+//  dotenv.config({ path: path.resolve(__dirname, '.env') });
+ import 'dotenv/config';
 
+// Validate required environment variables
+const requiredEnvVariables = [
+  'BASE_URL',
+  'TOOLSHOP_EMAIL',
+  'TOOLSHOP_PASSWORD',
+];
+
+for (const variable of requiredEnvVariables) {
+  if (!process.env[variable]) {
+    throw new Error(`Missing environment variable: ${variable}`);
+  }
+}
 export default defineConfig({
   testDir: './tests',
   // Max time for one whole test
@@ -8,7 +25,7 @@ export default defineConfig({
     // Max time each web-first assertion keeps retrying
     timeout: 5 * 1000,
   },
-  reporter: 'html',
+  reporter: [['html'], ['list']],
   use: {
     baseURL: 'https://the-internet.herokuapp.com',
     headless: true,

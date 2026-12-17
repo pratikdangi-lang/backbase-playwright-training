@@ -8,19 +8,19 @@
 const USER = {
   email: process.env.TOOLSHOP_EMAIL || "customer2@practicesoftwaretesting.com",
   password: process.env.TOOLSHOP_PASSWORD || "welcome01",
-  firstName: "Jack",
-  lastName: "Howe",
+  firstName: process.env.TOOLSHOP_FIRST_NAME || "Jack",
+  lastName: process.env.TOOLSHOP_LAST_NAME || "Howe",
 };
 
 const PRODUCT = { name: "Combination Pliers" };
 
 const BILLING = {
-  street: "221B Baker Street",
-  city: "London",
-  state: "Greater London",
-  country: "GB",
-  postalCode: "NW1 6XE",
-  house_number: "221B",
+  street: process.env.TOOLSHOP_STREET || "221B Baker Street",
+  city: process.env.TOOLSHOP_CITY || "London",
+  state: process.env.TOOLSHOP_STATE || "Greater London",
+  country: process.env.TOOLSHOP_COUNTRY || "GB",
+  postalCode: process.env.TOOLSHOP_POSTAL_CODE || "NW1 6XE",
+  house_number: process.env.TOOLSHOP_HOUSE_NUMBER || "221B",
 };
 
 module.exports = { USER, PRODUCT, BILLING };
