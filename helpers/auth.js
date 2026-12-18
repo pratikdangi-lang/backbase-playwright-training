@@ -39,12 +39,32 @@ async function login(page, user = USER) {
 }
 
 /**
- * Log out through the user menu and wait for the login page.
+ * Logs out the currently authenticated user.
  * @param {import('@playwright/test').Page} page
  */
 async function logout(page) {
-  await page.getByTestId("nav-menu").click();
-  await page.getByTestId("nav-sign-out").click();
+  // Locate the navigation menu.
+  const navMenu = page.getByTestId("nav-menu");
+
+  // Verify the navigation menu is visible.
+  await expect(
+    navMenu,
+    "Navigation menu should be visible before logout",
+  ).toBeVisible();
+
+  // Open the navigation dropdown.
+  await navMenu.click();
+
+  // Locate the sign-out option.
+  const signOutButton = page.getByTestId("nav-sign-out");
+
+  // Verify the sign-out option is visible.
+  await expect(signOutButton).toBeVisible();
+
+  // Click sign out.
+  await signOutButton.click();
+
+  // Verify successful logout.
   await expect(page, "Logout should return to the login page").toHaveURL(
     /\/auth\/login/,
   );

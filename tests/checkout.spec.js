@@ -19,7 +19,7 @@
 const { test, expect } = require("@playwright/test");
 const { login, logout } = require("../helpers/auth");
 const { USER, PRODUCT, BILLING } = require("../data/toolshop");
-const { AccountPage } = require("../pages/account_page");
+const { accountPage } = require("../pages/account_page");
 // Run this file against the Toolshop site without touching the global config
 test.use({
   baseURL: "https://practicesoftwaretesting.com",
@@ -38,7 +38,6 @@ test.describe("Checkout workflow", () => {
 
       // Verify account page heading
       await expect(accountPage.pageTitle).toContainText("My account");
-      const navMenu = page.getByTestId("nav-menu");
       // Verify logged-in customer's name
       await expect(accountPage.navMenu).toContainText(
         `${USER.firstName} ${USER.lastName}`,
@@ -142,7 +141,12 @@ test.describe("Checkout workflow", () => {
   });
 
   test("should log out and return to the login page", async ({ page }) => {
-    await login(page);
-    await logout(page);
+    await test.step("Log in with a valid customer", async () => {
+      await login(page);
+    });
+
+    await test.step("Log out successfully", async () => {
+      await logout(page);
+    });
   });
 });

@@ -26,11 +26,18 @@ test.describe("Toolshop login", () => {
 
   // Positive test: valid credentials log in successfully
   test("Login with valid Credentials", async ({ page }) => {
-    // ACT: log in with valid credentials
+    // ACT: Log in with valid credentials
     await loginPage.login(USER.email, USER.password);
-    // ASSERT: web-first assertions wait for the redirect and the page to render
-    await expect(page).toHaveURL(/.*\/account/);
-    await expect(accountPage.pageTitle).toContainText("My account");
+
+    // ASSERT: Verify successful navigation
+    await expect(page).toHaveURL(/\/account/);
+
+    // ASSERT: Verify the account page heading
+    await expect(accountPage.pageTitle).toBeVisible();
+    await expect(accountPage.pageTitle).toHaveText("My account");
+
+    // ASSERT: Verify the logged-in user's name
+    await expect(accountPage.navMenu).toBeVisible();
     await expect(accountPage.navMenu).toContainText(
       `${USER.firstName} ${USER.lastName}`,
     );
