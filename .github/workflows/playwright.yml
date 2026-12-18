@@ -1,6 +1,6 @@
+
 name: Playwright Automation Tests
 
-# Trigger workflow when code is pushed or a PR is created
 on:
   push:
     branches: [main]
@@ -8,54 +8,49 @@ on:
   pull_request:
     branches: [main]
 
-# Define the CI job
 jobs:
   playwright-tests:
-
-    # GitHub hosted Ubuntu machine
     runs-on: ubuntu-latest
 
-    steps:
+    # Environment variables available to all steps.
+    env:
+      CI: true
+      BASE_URL: ${{ secrets.BASE_URL }}
+      TOOLSHOP_EMAIL: ${{ secrets.TOOLSHOP_EMAIL }}
+      TOOLSHOP_PASSWORD: ${{ secrets.TOOLSHOP_PASSWORD }}
+      TOOLSHOP_FIRST_NAME: ${{ secrets.TOOLSHOP_FIRST_NAME }}
+      TOOLSHOP_LAST_NAME: ${{ secrets.TOOLSHOP_LAST_NAME }}
 
-      # Step 1: Get the repository source code
+    steps:
       - name: Checkout repository
         uses: actions/checkout@v6
 
-      # Step 2: Install Node.js
       - name: Setup Node.js
         uses: actions/setup-node@v6
         with:
           node-version: 24
           cache: npm
 
-      # Step 3: Install project dependencies
       - name: Install dependencies
         run: npm ci
 
-      # Step 4: Install Chromium and required dependencies
       - name: Install Playwright browsers
         run: npx playwright install --with-deps chromium
 
-      # Step 5: Execute Playwright test cases
+      # Verify that required configuration is available.
+      - name: Validate environment variables
+        run: |
+          test -n "$BASE_URL" || (echo "BASE_URL is missing" && exit 1)
+          test -n "$TOOLSHOP_EMAIL" || (echo "TOOLSHOP_EMAIL is missing" && exit 1)
+          test -n "$TOOLSHOP_PASSWORD" || (echo "TOOLSHOP_PASSWORD is missing" && exit 1)
+          echo "Required environment variables are configured."
+
       - name: Run Playwright tests
         run: npm test
-        env:
-          BASE_URL: ${{ secrets.BASE_URL }}
-          USER_EMAIL: ${{ secrets.USER_EMAIL }}
-          USER_PASSWORD: ${{ secrets.USER_PASSWORD }}
-          USER_FIRST_NAME: ${{ secrets.USER_FIRST_NAME }}
-          USER_LAST_NAME: ${{ secrets.USER_LAST_NAME }}
-          TOOLSHOP_EMAIL: ${{ secrets.TOOLSHOP_EMAIL }}
-          TOOLSHOP_PASSWORD: ${{ secrets.TOOLSHOP_PASSWORD }}
-          TOOLSHOP_FIRST_NAME: ${{ secrets.TOOLSHOP_FIRST_NAME }}
-          TOOLSHOP_LAST_NAME: ${{ secrets.TOOLSHOP_LAST_NAME }}
-          TEST_ENV: ${{ secrets.TEST_ENV }}
-          
 
-      # Step 6: Upload HTML report and test results
       - name: Upload Playwright report
         uses: actions/upload-artifact@v5
-        if: ${{ !cancelled() }}
+        if: always()
         with:
           name: playwright-report
           path: |
