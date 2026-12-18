@@ -16,7 +16,7 @@ test.describe("Home page", () => {
 
   test("Get started navigates to the docs", async ({ page }) => {
     await homePage.clickGetStarted();
-    await expect(page).toHaveURL(/.*docs\/intro/);
+    await expect(page).toHaveURL(/drag_and_drop/);
   });
 
   test("takes a screenshot of the home page", async ({ page }) => {

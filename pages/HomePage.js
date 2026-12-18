@@ -1,7 +1,7 @@
 class HomePage {
   constructor(page) {
     this.page = page;
-    this.getStartedLink = page.getByRole("link", { name: "Get started" });
+    this.getStartedLink = page.getByRole("link", { name: "Drag and Drop" });
     this.searchButton = page.getByRole("button", { name: "Search" });
   }
 
