@@ -28,6 +28,20 @@ test.describe("Toolshop login", () => {
   test("Login with valid Credentials", async ({ page }) => {
     // ACT: Log in with valid credentials
     await loginPage.login(USER.email, USER.password);
+    // CI debugging
+    console.log("BASE_URL configured:", Boolean(process.env.BASE_URL));
+    console.log("Current URL:", page.url());
+    console.log("Page title:", await page.title());
+
+    console.log(
+      "Navigation menu count:",
+      await page.getByTestId("nav-menu").count(),
+    );
+
+    console.log(
+      "Page content:",
+      (await page.locator("body").innerText()).substring(0, 1000),
+    );
 
     // ASSERT: Verify successful navigation
     await expect(page).toHaveURL(/\/account/);
