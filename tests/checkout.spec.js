@@ -19,7 +19,7 @@
 const { test, expect } = require("@playwright/test");
 const { login, logout } = require("../helpers/auth");
 const { USER, PRODUCT, BILLING } = require("../data/toolshop");
-const { accountPage } = require("../pages/account_page");
+const { AccountPage } = require("../pages/account_page");
 // Run this file against the Toolshop site without touching the global config
 test.use({
   baseURL: "https://practicesoftwaretesting.com",
@@ -30,6 +30,8 @@ test.describe("Checkout workflow", () => {
   test("should log in, add a product, and reach the checkout summary", async ({
     page,
   }, testInfo) => {
+    // Initialize Page Object.
+    const accountPage = new AccountPage(page);
     // ------------------------------------------------------------------
     // STEP 1: Log in
     // ------------------------------------------------------------------
@@ -37,9 +39,9 @@ test.describe("Checkout workflow", () => {
       await login(page);
 
       // Verify account page heading
-      //await expect(accountPage.pageTitle).toContainText("My account");
+      await expect(accountPage.pageTitle).toContainText("My account");
       // Verify logged-in customer's name
-      await expect(accountPage.navMenu).toContainText(
+      await expect(accountPage.navMenu).toHaveText(
         `${USER.firstName} ${USER.lastName}`,
       );
       // ------------------------------------------------------------------

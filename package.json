@@ -12,7 +12,12 @@
     "test:ui": "npx playwright test --ui",
     "test:debug": "npx playwright test --debug",
     "test:report": "npx playwright show-report",
-    "test:smoke": "npx playwright test --grep '@smoke'"
+    "test:smoke": "npx playwright test --grep '@smoke'",
+    "test:chromium:crossbrowser": "npx playwright test --config=playwright.crossbrowser.config.js --project=chromium",
+    "test:firefox:crossbrowser": "npx playwright test --config=playwright.crossbrowser.config.js --project=firefox",
+    "test:webkit:crossbrowser": "npx playwright test --config=playwright.crossbrowser.config.js --project=webkit",
+    "test:chrome:crossbrowser": "npx playwright test --config=playwright.crossbrowser.config.js --project=chrome",
+    "test:edge:crossbrowser": "npx playwright test --config=playwright.crossbrowser.config.js --project=edge"
   },
   "keywords": [],
   "author": "",

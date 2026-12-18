@@ -9,6 +9,11 @@
  * NOT its responsibility:
  *   - Deciding whether a test passes. Assertions live in the tests.
  */
+const { test, expect } = require("@playwright/test");
+test.use({
+  baseURL: "https://practicesoftwaretesting.com",
+  testIdAttribute: "data-test", // this site uses data-test, not data-testid
+});
 class LoginPage {
   /**
    * @param {import('@playwright/test').Page} page Playwright page (browser tab)
@@ -32,12 +37,12 @@ class LoginPage {
   // ---------- Actions ----------
   /** Open the login page. Uses baseURL from .env */
   async open() {
-    const baseURL = process.env.BASE_URL;
+    // const baseURL = `${process.env.BASE_URL}`;
 
-    if (!baseURL) {
-      throw new Error("BASE_URL environment variable is missing");
-    }
-    await this.page.goto(`${process.env.BASE_URL}/auth/login`);
+    // if (!baseURL) {
+    //   throw new Error("BASE_URL environment variable is missing");
+    // }
+    await this.page.goto(`/auth/login`);
   }
 
   /**
