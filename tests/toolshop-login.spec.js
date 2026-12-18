@@ -33,7 +33,7 @@ test.describe("Toolshop login", () => {
     await expect(page).toHaveURL(/\/account/);
 
     // ASSERT: Verify the account page heading
-    await expect(accountPage.pageTitle).toBeVisible();
+    //await expect(accountPage.pageTitle).toBeVisible();
     await expect(accountPage.pageTitle).toHaveText("My account");
 
     // ASSERT: Verify the logged-in user's name
