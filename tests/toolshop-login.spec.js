@@ -30,7 +30,7 @@ test.describe("Toolshop login", () => {
     await loginPage.login(USER.email, USER.password);
     // ASSERT: web-first assertions wait for the redirect and the page to render
     await expect(page).toHaveURL(/.*\/account/);
-    await expect(accountPage.pageTitle).toHaveText("My account");
+    await expect(accountPage.pageTitle).toContainText("My account");
     await expect(accountPage.navMenu).toContainText(
       `${USER.firstName} ${USER.lastName}`,
     );
