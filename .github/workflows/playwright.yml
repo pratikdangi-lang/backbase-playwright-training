@@ -41,11 +41,16 @@ jobs:
         run: npm test
         env:
           BASE_URL: ${{ secrets.BASE_URL }}
-          TOOLSHOP_EMAIL: ${{ secrets.BASE_URL }}
+          USER_EMAIL: ${{ secrets.USER_EMAIL }}
+          USER_PASSWORD: ${{ secrets.USER_PASSWORD }}
+          USER_FIRST_NAME: ${{ secrets.USER_FIRST_NAME }}
+          USER_LAST_NAME: ${{ secrets.USER_LAST_NAME }}
+          TOOLSHOP_EMAIL: ${{ secrets.TOOLSHOP_EMAIL }}
           TOOLSHOP_PASSWORD: ${{ secrets.TOOLSHOP_PASSWORD }}
           TOOLSHOP_FIRST_NAME: ${{ secrets.TOOLSHOP_FIRST_NAME }}
           TOOLSHOP_LAST_NAME: ${{ secrets.TOOLSHOP_LAST_NAME }}
           TEST_ENV: ${{ secrets.TEST_ENV }}
+          
 
       # Step 6: Upload HTML report and test results
       - name: Upload Playwright report
