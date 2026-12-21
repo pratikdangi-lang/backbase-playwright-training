@@ -10,10 +10,6 @@
  *   - Deciding whether a test passes. Assertions live in the tests.
  */
 const { test, expect } = require("@playwright/test");
-test.use({
-  baseURL: "https://practicesoftwaretesting.com",
-  testIdAttribute: "data-test", // this site uses data-test, not data-testid
-});
 class LoginPage {
   /**
    * @param {import('@playwright/test').Page} page Playwright page (browser tab)
@@ -43,6 +39,17 @@ class LoginPage {
     //   throw new Error("BASE_URL environment variable is missing");
     // }
     await this.page.goto(`/auth/login`);
+    // Verify that the login form has loaded.
+    await this.page.getByTestId("login-form").waitFor({
+      state: "visible",
+      timeout: 15000,
+    });
+
+    // Verify that the email field is visible.
+    await this.emailInput.waitFor({
+      state: "visible",
+      timeout: 15000,
+    });
   }
 
   /**

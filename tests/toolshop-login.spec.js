@@ -12,6 +12,10 @@ const { AccountPage } = require("../pages/account_page");
 // Test data
 const { USER } = require("../data/toolshop");
 
+test.use({
+  baseURL: "https://practicesoftwaretesting.com",
+  testIdAttribute: "data-test", // this site uses data-test, not data-testid
+});
 test.describe("Toolshop login", () => {
   // Declared here so every test in the group can use them
   let loginPage;
